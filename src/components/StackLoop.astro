@@ -1,6 +1,6 @@
 ---
-import '../styles/stack-loop.css';
-
+// Tech stack as a 3D ring of logos: it turns slowly on its own, can be dragged (with momentum), and grows
+// while it's being dragged. Items are placed by the script below each frame.
 const stackIcons = [
     { src: "/icons/devicon/c-original.svg", alt: "C" },
     { src: "/icons/devicon/java-original.svg", alt: "Java" },
@@ -23,6 +23,8 @@ const stackIcons = [
     { src: "/icons/devicon/dot-net-original.svg", alt: ".Net" },
     { src: "/icons/devicon/git-original.svg", alt: "Git" },
     { src: "/icons/devicon/linux-original.svg", alt: "Linux" },
+    // Not in devicon: a self-made chip icon in public/icons/custom/.
+    { src: "/icons/custom/freertos.svg", alt: "FreeRTOS" },
     { src: "/icons/devicon/pytorch-original.svg", alt: "PyTorch" },
     { src: "/icons/devicon/opencv-original.svg", alt: "OpenCV" },
     { src: "/icons/devicon/junit-original.svg", alt: "JUnit" },
@@ -31,19 +33,176 @@ const stackIcons = [
 ];
 ---
 
-<div class="marquee" aria-label="Tech stack">
-    <div class="marquee-track">
-        {stackIcons.map((icon) => (
-            <div class="marquee-item">
-                <img src={icon.src} alt={icon.alt} />
-            </div>
-        ))}
+<div
+    class="stack-ring relative mx-auto h-64 w-full max-w-4xl cursor-grab touch-pan-y select-none outline-none active:cursor-grabbing md:h-72"
+    role="group"
+    aria-label="Tech stack (drag or use the arrow keys to spin)"
+    tabindex="0"
+    data-ring
+>
+    <div class="stack-ring-stage absolute inset-0" data-ring-stage>
+        <ul class="absolute inset-0">
+            {
+                stackIcons.map((icon) => (
+                    <li class="stack-ring-item absolute top-1/2 left-1/2 -mt-7 -ml-7 h-14 w-14" data-ring-item>
+                        <img src={icon.src} alt={icon.alt} draggable="false" class="h-full w-full object-contain" />
+                    </li>
+                ))
+            }
+        </ul>
     </div>
-    <div aria-hidden="true" class="marquee-track">
-        {stackIcons.map((icon) => (
-            <div class="marquee-item">
-                <img src={icon.src} alt={icon.alt} />
-            </div>
-        ))}
-    </div>
+    <p class="pointer-events-none absolute inset-x-0 bottom-0 text-center font-mono text-sm text-muted" aria-live="polite" data-ring-label>
+        {stackIcons[0].alt}
+    </p>
 </div>
+
+<style>
+    /* The logos bunch up where the ring turns away at the sides: fade them out there. */
+    .stack-ring {
+        mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+    }
+
+    .stack-ring-stage {
+        transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stack-ring.is-dragging .stack-ring-stage {
+        scale: 1.18;
+    }
+
+    .stack-ring-item img {
+        filter: grayscale(1) brightness(1.4);
+        transition: filter 0.3s;
+    }
+
+    :global([data-theme="light"]) .stack-ring-item img {
+        filter: grayscale(1);
+    }
+
+    /* Colour for the logo at the front, and for every logo while the ring is held. */
+    .stack-ring-item.is-front img,
+    .stack-ring.is-dragging .stack-ring-item img {
+        filter: none;
+    }
+
+    .stack-ring:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 4px;
+        border-radius: 1.5rem;
+    }
+</style>
+
+<script>
+    const ring = document.querySelector<HTMLElement>('[data-ring]')!;
+    const items = [...ring.querySelectorAll<HTMLElement>('[data-ring-item]')];
+    const label = ring.querySelector<HTMLElement>('[data-ring-label]')!;
+    const names = items.map((item) => item.querySelector('img')!.alt);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const IDLE_SPEED = reduced ? 0 : 0.12; // radians per second when nobody touches it
+    const DRAG = 0.006; // radians per pixel dragged
+    const step = (Math.PI * 2) / items.length;
+
+    let angle = 0;
+    let velocity = IDLE_SPEED;
+    let dragging = false;
+    let lastX = 0;
+    let lastMove = 0;
+    let front = -1;
+
+    function layout() {
+        const width = ring.clientWidth;
+        const height = ring.clientHeight;
+        const radiusX = Math.min(width * 0.46, 430);
+        const radiusY = height * 0.2; // seen slightly from above: the front of the ring sits lower than the back
+        let best = 0;
+        let bestZ = -Infinity;
+        items.forEach((item, i) => {
+            const a = angle + i * step;
+            const x = Math.sin(a) * radiusX;
+            const z = Math.cos(a); // 1 = front, -1 = back
+            const y = z * radiusY - height * 0.08;
+            const depth = (z + 1) / 2;
+            const scale = 0.5 + depth * 0.7;
+            item.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+            item.style.opacity = String(0.15 + depth * 0.85);
+            item.style.zIndex = String(Math.round(depth * 100));
+            if (z > bestZ) {
+                bestZ = z;
+                best = i;
+            }
+        });
+        if (best !== front) {
+            items[front]?.classList.remove('is-front');
+            items[best].classList.add('is-front');
+            label.textContent = names[best];
+            front = best;
+        }
+    }
+
+    // Animation loop, only while the ring is on screen.
+    let raf = 0;
+    let last = 0;
+    function loop(time: number) {
+        raf = requestAnimationFrame(loop);
+        const dt = Math.min((time - last) / 1000, 0.05);
+        last = time;
+        if (!dragging) {
+            // Momentum from a throw fades back to the idle speed.
+            velocity += (IDLE_SPEED * Math.sign(velocity || 1) - velocity) * (1 - Math.exp(-dt * 1.6));
+            angle += velocity * dt;
+        }
+        layout();
+    }
+    const start = () => {
+        if (raf) return;
+        last = performance.now();
+        raf = requestAnimationFrame(loop);
+    };
+    const stop = () => {
+        cancelAnimationFrame(raf);
+        raf = 0;
+    };
+    new IntersectionObserver(([entry]) => (entry.isIntersecting && !document.hidden ? start() : stop())).observe(ring);
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    window.addEventListener('resize', layout);
+    layout();
+
+    // Drag to spin; horizontal drags only, so vertical swipes still scroll the page on phones.
+    ring.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        lastMove = performance.now();
+        velocity = 0;
+        ring.setPointerCapture(e.pointerId);
+        ring.classList.add('is-dragging');
+    });
+    ring.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const now = performance.now();
+        const delta = (e.clientX - lastX) * DRAG;
+        angle += delta;
+        velocity = delta / Math.max((now - lastMove) / 1000, 0.008);
+        lastX = e.clientX;
+        lastMove = now;
+        if (!raf) layout();
+    });
+    const release = () => {
+        if (!dragging) return;
+        dragging = false;
+        ring.classList.remove('is-dragging');
+        // A drag that stopped before release shouldn't fling the ring.
+        if (performance.now() - lastMove > 80) velocity = IDLE_SPEED;
+        velocity = Math.max(-8, Math.min(8, velocity));
+    };
+    ring.addEventListener('pointerup', release);
+    ring.addEventListener('pointercancel', release);
+
+    // Arrow keys turn it one logo at a time.
+    ring.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        angle += e.key === 'ArrowLeft' ? step : -step;
+        layout();
+    });
+</script>
