@@ -19,15 +19,19 @@ const links = [
 ];
 ---
 
-{/* Bottom bar below lg (no room next to the top-right controls), centred top bar from lg. */}
-<nav class="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 lg:top-4 lg:bottom-auto">
+{/* Bottom bar below lg (no room next to the top-right controls), centred top bar from lg.
+    It slides out of view while scrolling down and comes back when scrolling up (script below). */}
+<nav
+    class="fixed inset-x-0 bottom-4 z-50 flex justify-center px-4 transition-transform duration-300 ease-out data-[hidden=true]:translate-y-[calc(100%+1.5rem)] motion-reduce:transition-none lg:top-4 lg:bottom-auto lg:data-[hidden=true]:translate-y-0"
+    data-nav
+>
     <ul class="no-scrollbar flex max-w-full items-center gap-0 overflow-x-auto sm:gap-1 rounded-full border border-tint/10 bg-surface/50 p-1.5 shadow-lg shadow-black/30 backdrop-blur-xl">
         {links.map((link) => (
             <li class:list={[link.wideOnly && 'hidden lg:block']}>
                 <a
                     href={`${base}#${link.id}`}
                     data-nav-link
-                    class="block rounded-full px-1.5 py-1.5 text-[11px] font-medium whitespace-nowrap text-muted transition-colors hover:bg-tint/10 hover:text-ink sm:px-5 sm:text-sm"
+                    class="block rounded-full px-1.5 py-2.5 text-[11px] lg:py-1.5 font-medium whitespace-nowrap text-muted transition-colors hover:bg-tint/10 hover:text-ink sm:px-5 sm:text-sm"
                 >
                     {link.label}
                 </a>
@@ -56,4 +60,32 @@ const links = [
         const section = document.getElementById(link.hash.slice(1));
         if (section) observer.observe(section);
     });
+
+    // Below lg (the bottom bar), hide while scrolling down and show again when scrolling up, to free up the
+    // small screen. It stays visible near the top, at the very bottom (so the footer is reachable), and while
+    // it has keyboard focus. From lg the top bar always stays.
+    const nav = document.querySelector<HTMLElement>('[data-nav]')!;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+        ticking = false;
+        const y = window.scrollY;
+        const dy = y - lastY;
+        if (Math.abs(dy) < 6) return;
+        lastY = y;
+        const atBottom = y + window.innerHeight >= document.documentElement.scrollHeight - 40;
+        const hide = !desktop.matches && dy > 0 && y > 120 && !atBottom && !nav.contains(document.activeElement);
+        nav.dataset.hidden = String(hide);
+    };
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(update);
+        },
+        { passive: true }
+    );
+    nav.addEventListener('focusin', () => (nav.dataset.hidden = 'false'));
 </script>

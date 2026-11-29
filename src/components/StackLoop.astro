@@ -49,7 +49,7 @@ const stackIcons = [
         <ul class="absolute inset-0">
             {
                 stackIcons.map((icon) => (
-                    <li class="stack-ring-item absolute top-1/2 left-1/2 -mt-7 -ml-7 h-14 w-14" data-ring-item>
+                    <li class="stack-ring-item absolute top-1/2 left-1/2 -mt-5.5 -ml-5.5 h-11 w-11 sm:-mt-7 sm:-ml-7 sm:h-14 sm:w-14" data-ring-item>
                         <img src={icon.src} alt={icon.alt} draggable="false" class="h-full w-full object-contain" />
                     </li>
                 ))
@@ -118,7 +118,8 @@ const stackIcons = [
     function layout() {
         const width = ring.clientWidth;
         const height = ring.clientHeight;
-        const radiusX = Math.min(width * 0.46, 430);
+        // On phones the oval runs past both edges (faded out by the mask), so the front logos have room.
+        const radiusX = width < 640 ? width * 0.9 : Math.min(width * 0.46, 430);
         const radiusY = height * 0.2; // seen slightly from above: the front of the ring sits lower than the back
         let best = 0;
         let bestZ = -Infinity;

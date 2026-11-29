@@ -105,8 +105,12 @@ const payload = (value: string | string[]) => JSON.stringify(value).replace(/","
         messages.forEach((m) => (m.querySelector<HTMLElement>('[data-time]')!.textContent = now()));
     } else {
         let received = 0;
-        messages.forEach((m) => (m.style.visibility = 'hidden'));
+        // Side by side, every message keeps its slot so the panel never changes height. On phones the panel
+        // sits below the text instead, so it grows as messages arrive rather than showing an empty box.
+        const compact = !window.matchMedia('(min-width: 1024px)').matches;
+        messages.forEach((m) => (compact ? (m.style.display = 'none') : (m.style.visibility = 'hidden')));
         waiting.classList.remove('hidden');
+        if (compact) waiting.style.position = 'static';
         count.textContent = '0';
         setConnected(false);
 
@@ -234,6 +238,7 @@ const payload = (value: string | string[]) => JSON.stringify(value).replace(/","
             waiting.style.display = 'none';
             message.querySelector<HTMLElement>('[data-time]')!.textContent = now();
             message.style.visibility = '';
+            message.style.display = '';
             gsap.from(message, { opacity: 0, x: 12, duration: 0.4, ease: 'power2.out' });
             count.textContent = String(++received);
         };

@@ -18,9 +18,9 @@ const t = useTranslations(Astro.currentLocale);
         <span class="name block min-h-[1em]">Matthieu</span>
         <span class="last-name text-gradient block min-h-[1em] md:ml-32">Griffonnet</span>
     </h1>
-    <p class="mt-8 flex min-h-[2em] items-center text-xl text-muted md:text-2xl">
+    <p class="mt-8 min-h-[3lh] text-xl text-muted sm:min-h-[2lh] md:text-2xl">
         <span class="desc" aria-live="off" data-citations={JSON.stringify(t.hero.citations)}>{t.hero.citations[0]}</span>
-        <span class="ml-1 inline-block h-6 w-0.5 animate-pulse bg-accent md:h-7"></span>
+        <span class="ml-1 inline-block h-6 w-0.5 animate-pulse bg-accent align-middle md:h-7"></span>
     </p>
     <div class="mt-12 flex flex-wrap gap-4">
         <a

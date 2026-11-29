@@ -29,7 +29,7 @@ There are no tests and no linter configured. `npm run build` is the check: it fa
 - **SEO:** `@astrojs/sitemap` generates `sitemap-index.xml` with EN/FR alternates and leaves out the 404.
 - **Home sections** (in `HomePage.astro`): `Name` (hero), `AboutMe`, `Experience`, `Skill`, `ProjectsHolder`, `Education`, `Contact`. Each sets its own `id`.
 - **Section headers:** `SectionHeader.astro` takes `index` (for example `"03"`), `title`, and `file` (for example `"skills.md"`). The indexes are hardcoded, so renumber them when you add or reorder a section. `file` feeds the decorative terminal prompt above the title (`matt$ cat skills.md`, the same in both languages), which types itself out the first time it scrolls into view and shows in full under reduced motion.
-- **Navbar:** links to `#id` on the home page and to `/#id` (or `/fr/#id`) elsewhere. An IntersectionObserver highlights the active link. Below `lg` the bar docks at the bottom of the screen and hides the Contact link; from `lg` it sits at the top, centred.
+- **Navbar:** links to `#id` on the home page and to `/#id` (or `/fr/#id`) elsewhere. An IntersectionObserver highlights the active link. Below `lg` the bar docks at the bottom of the screen and hides the Contact link; from `lg` it sits at the top, centred. On phones and tablets (below `lg`) it slides out of view while scrolling down (`data-hidden` on the `<nav>`) and comes back when scrolling up; it stays visible within 120px of the top, at the very bottom of the page, and while it has keyboard focus. The desktop top bar always stays.
 
 ## Content and translations
 
