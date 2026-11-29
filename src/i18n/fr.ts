@@ -95,6 +95,7 @@ const fr: Dictionary = {
     skills: {
         title: "Compétences",
         groups: {
+            embedded: "Systèmes embarqués & IoT",
             languages: "Langages de programmation",
             frameworks: "Frameworks & outils",
             ai: "Vision par ordinateur & IA",

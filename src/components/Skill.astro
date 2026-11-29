@@ -6,12 +6,15 @@ import { useTranslations } from '../i18n';
 const t = useTranslations(Astro.currentLocale);
 
 // Each skill: brand colour (tints the chip) and optional devicon logo file name.
-// `invert` flips black logos so they stay visible in dark mode.
-type SkillItem = { name: string; color: string; icon?: string; invert?: boolean };
+// `invert` flips black logos so they stay visible in dark mode. `src` is a full path, for self-made icons
+// in public/icons/custom/ (logos devicon doesn't have).
+type SkillItem = { name: string; color: string; icon?: string; src?: string; invert?: boolean };
 
-const skillGroups: { title: string; items: SkillItem[] }[] = [
+// `wide` cards span both columns.
+const skillGroups: { title: string; items: SkillItem[]; wide?: boolean }[] = [
     {
         title: t.skills.groups.languages,
+        wide: true,
         items: [
             { name: "C", color: "#00599C", icon: "c-original" },
             { name: "Java", color: "#ED8B00", icon: "java-original" },
@@ -27,6 +30,18 @@ const skillGroups: { title: string; items: SkillItem[] }[] = [
         ],
     },
     {
+        title: t.skills.groups.embedded,
+        items: [
+            { name: "Arduino", color: "#00979C", icon: "arduino-original" },
+            { name: "Raspberry Pi", color: "#C51A4A", icon: "raspberrypi-original" },
+            { name: "Zephyr", color: "#7929D2", src: "/icons/custom/zephyr.svg" },
+            { name: "FreeRTOS", color: "#3EA640", src: "/icons/custom/freertos.svg" },
+            { name: "MQTT", color: "#A35BC6", src: "/icons/custom/mqtt.svg" },
+            { name: "JavaCard", color: "#ED8B00", src: "/icons/custom/javacard.svg" },
+            { name: "Linux", color: "#FCC624", icon: "linux-original" },
+        ],
+    },
+    {
         title: t.skills.groups.frameworks,
         items: [
             { name: "Angular", color: "#DD0031", icon: "angular-original" },
@@ -38,8 +53,6 @@ const skillGroups: { title: string; items: SkillItem[] }[] = [
             { name: "Spring Boot", color: "#6DB33F", icon: "spring-original" },
             { name: ".Net", color: "#512BD4", icon: "dot-net-original" },
             { name: "Git", color: "#F05032", icon: "git-original" },
-            { name: "Linux", color: "#FCC624", icon: "linux-original" },
-            { name: "FreeRTOS", color: "#3EA640" },
             { name: "JUnit", color: "#25A162", icon: "junit-original" },
             { name: "RabbitMQ", color: "#FF6600", icon: "rabbitmq-original" },
             { name: "Cucumber", color: "#23D96C", icon: "cucumber-plain" },
@@ -76,7 +89,7 @@ const iconBase = "/icons/devicon";
 
         <div class="grid gap-6 md:grid-cols-2">
             {skillGroups.map((group) => (
-                <div class="rounded-3xl border border-tint/10 bg-surface/60 p-8" data-reveal-batch>
+                <div class:list={["rounded-3xl border border-tint/10 bg-surface/60 p-8", group.wide && "md:col-span-2"]} data-reveal-batch>
                     <h3 class="mb-6 font-display text-lg font-semibold">{group.title}</h3>
                     <ul class="flex flex-wrap gap-2">
                         {group.items.map((item) => (
@@ -84,8 +97,8 @@ const iconBase = "/icons/devicon";
                                 class="flex items-center gap-2 rounded-full border border-[color-mix(in_oklab,var(--brand)_35%,transparent)] bg-[color-mix(in_oklab,var(--brand)_12%,transparent)] px-3 py-1.5 text-sm font-medium text-ink transition-colors hover:bg-[color-mix(in_oklab,var(--brand)_22%,transparent)]"
                                 style={`--brand: ${item.color}`}
                             >
-                                {item.icon ? (
-                                    <img src={`${iconBase}/${item.icon}.svg`} alt="" class:list={['h-4 w-4', item.invert && 'dark:invert']} loading="lazy" />
+                                {item.icon || item.src ? (
+                                    <img src={item.src ?? `${iconBase}/${item.icon}.svg`} alt="" class:list={['h-4 w-4', item.invert && 'dark:invert']} loading="lazy" />
                                 ) : (
                                     <span class="h-2 w-2 rounded-full bg-[var(--brand)]"></span>
                                 )}

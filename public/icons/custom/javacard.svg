@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="8" y="26" width="112" height="76" rx="10" fill="#ED8B00"/>
+  <rect x="22" y="46" width="30" height="24" rx="4" fill="#F7D774" stroke="#B8860B" stroke-width="2"/>
+  <path d="M22 58h30M37 46v24M30 46v8M44 62v8" stroke="#B8860B" stroke-width="2"/>
+  <rect x="22" y="82" width="44" height="6" rx="3" fill="#ffffff" fill-opacity="0.75"/>
+  <rect x="72" y="82" width="26" height="6" rx="3" fill="#ffffff" fill-opacity="0.5"/>
+  <text x="88" y="66" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff">JC</text>
+</svg>

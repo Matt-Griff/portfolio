@@ -99,6 +99,7 @@ const en = {
     skills: {
         title: "Skills",
         groups: {
+            embedded: "Embedded & IoT",
             languages: "Programming Languages",
             frameworks: "Frameworks & Tools",
             ai: "Computer Vision & AI",
