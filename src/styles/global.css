@@ -74,6 +74,20 @@ section[id] {
     scroll-margin-top: 6rem;
 }
 
+@supports (corner-shape: squircle) {
+    :root {
+        --radius-sm: 0.4rem;
+        --radius-2xl: 1.6rem;
+        --radius-3xl: 2.4rem;
+    }
+
+    .rounded-sm,
+    .rounded-2xl,
+    .rounded-3xl {
+        corner-shape: squircle;
+    }
+}
+
 .no-scrollbar {
     scrollbar-width: none;
 }
