@@ -5,6 +5,7 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Controls from '../components/Controls.astro';
 import Footer from '../components/Footer.astro';
+import HazeBackground from '../components/HazeBackground.astro';
 import { getLang, switchLangPath, useTranslations } from '../i18n';
 
 interface Props {
@@ -87,12 +88,8 @@ const image = new URL(Astro.props.image ?? '/og.jpg', Astro.site);
     </script>
   </head>
   <body class="relative min-h-screen">
-    {/* Soft background glows: they give the navbar's blur something to show. */}
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10">
-      <div class="absolute -top-40 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-accent/15 blur-3xl"></div>
-      <div class="absolute top-[60%] -right-40 h-[28rem] w-[28rem] rounded-full bg-accent-2/10 blur-3xl"></div>
-      <div class="absolute top-[30%] -left-40 h-[24rem] w-[24rem] rounded-full bg-accent/10 blur-3xl"></div>
-    </div>
+    {/* Soft background glow: it gives the navbar's blur something to show. */}
+    <HazeBackground />
 
     <Navbar />
     <Controls langSwitchHref={Astro.props.langSwitchHref} />

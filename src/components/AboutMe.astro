@@ -93,9 +93,11 @@ const payload = (value: string | string[]) => JSON.stringify(value).replace(/","
 
     const now = () => new Date().toLocaleTimeString('en-GB', { hour12: false });
 
-    // Pause between two messages, and how long a particle takes to reach the text.
-    const GAP = 1300;
-    const FLIGHT = 0.7;
+    // Pause between two messages: short at first, growing towards the last one (ms).
+    const GAP_FIRST = 300;
+    const GAP_LAST = 1800;
+    // How long a particle takes to reach the text (s).
+    const FLIGHT = 1.2;
     // How often the scrambled characters change while they wait (ms).
     const FLICKER = 300;
     const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789#$%&*@';
@@ -223,7 +225,7 @@ const payload = (value: string | string[]) => JSON.stringify(value).replace(/","
             gsap.to(flight, {
                 t: 1,
                 duration: FLIGHT,
-                ease: 'power1.inOut',
+                ease: 'expo.out', // shoots off, then glides in
                 onUpdate: place,
                 onComplete: () => {
                     dot.remove();
@@ -261,10 +263,11 @@ const payload = (value: string | string[]) => JSON.stringify(value).replace(/","
                 sendParticle(message, words[0] ?? paragraph, () => {
                     decode(words);
                     highlight(topic);
+                    const step = messages.length > 1 ? (received - 1) / (messages.length - 1) : 1;
                     setTimeout(() => {
                         busy = false;
                         next();
-                    }, GAP);
+                    }, GAP_FIRST + (GAP_LAST - GAP_FIRST) * step);
                 });
             }, 300);
         };
