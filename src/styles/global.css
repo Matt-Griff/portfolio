@@ -94,6 +94,18 @@ section[id] {
     display: none;
 }
 
+/* Drafting-paper background: a small + at every grid point. The marks are a mask over the tint
+   colour, so they follow the theme; the second mask fades them out towards the bottom of the screen. */
+.draft-grid {
+    background-color: var(--color-tint);
+    opacity: 0.12;
+    --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M20 16v8M16 20h8' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
+    mask-image: var(--cross), linear-gradient(to bottom, black 30%, transparent 100%);
+    mask-size: 40px 40px, 100% 100%;
+    mask-repeat: repeat, no-repeat;
+    mask-composite: intersect;
+}
+
 .highlight {
     @apply text-accent;
 }

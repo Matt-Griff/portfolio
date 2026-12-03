@@ -87,6 +87,7 @@ const image = new URL(Astro.props.image ?? '/og.jpg', Astro.site);
     </script>
   </head>
   <body class="relative min-h-screen">
+    <div aria-hidden="true" class="draft-grid pointer-events-none fixed inset-0 -z-10"></div>
     <Navbar />
     <Controls langSwitchHref={Astro.props.langSwitchHref} />
     <slot />

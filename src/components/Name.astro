@@ -5,10 +5,6 @@ const t = useTranslations(Astro.currentLocale);
 ---
 
 <section class="mx-auto flex max-w-6xl flex-col justify-center px-6 pt-28 pb-8 md:min-h-[92vh] md:pt-24 md:pb-0">
-    <p class="mb-6 inline-flex w-fit items-center gap-2 text-sm text-muted">
-        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
-        {t.hero.badge}
-    </p>
     <p class="mb-4 font-display text-base font-medium text-muted md:text-lg">{t.hero.eyebrow}</p>
     {/* overflow-x-clip: scrambled letters can be wider than the name; on phones they would widen the page and shift the fixed controls. */}
     <h1 class="overflow-x-clip font-display text-6xl leading-[0.95] font-semibold tracking-tight md:text-9xl">
@@ -19,7 +15,11 @@ const t = useTranslations(Astro.currentLocale);
         <span class="desc" aria-live="off" data-citations={JSON.stringify(t.hero.citations)}>{t.hero.citations[0]}</span>
         <span class="ml-1 inline-block h-6 w-0.5 animate-pulse bg-accent align-middle md:h-7"></span>
     </p>
-    <div class="mt-12 flex flex-wrap gap-4">
+    <p class="mt-12 inline-flex w-fit items-center gap-2 text-sm text-muted">
+        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+        {t.hero.badge}
+    </p>
+    <div class="mt-4 flex flex-wrap gap-4">
         <a
             href={t.hero.cvHref}
             download

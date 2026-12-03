@@ -42,6 +42,7 @@ There are no tests and no linter configured. `npm run build` is the check: it fa
 ## Theming
 
 - Colours are tokens in the `@theme` block of `global.css`: `canvas`, `surface`, `ink`, `muted`, `accent` and `tint`. There is one accent (blue: `#0404e1` on light; on dark the same hue lightened to `#6b6bff`, since `#0404e1` only reaches 2:1 against the dark canvas) and no gradients: the name, the 404 and the drone path use it as a solid colour. Those values are the dark theme; `:root[data-theme="light"]` overrides them.
+- The page background is a faint drafting grid (`.draft-grid` in `global.css`, a fixed div at the top of `<body>` in `Layout.astro`): a `+` every 40px, drawn as a mask over `tint` so it follows the theme, fading out towards the bottom of the screen.
 - Use `tint/N` (white in dark mode, black in light mode) for borders and subtle fills, never `white/N` or `black/N`.
 - The inline script in `Layout.astro` sets `data-theme` on `<html>` before first paint. It uses `localStorage.theme` if the visitor chose one, otherwise the OS preference. `ThemeToggle.astro` flips the theme through `window.__applyTheme`.
 - The `dark:` variant is remapped to `[data-theme=dark]` with `@custom-variant`.
