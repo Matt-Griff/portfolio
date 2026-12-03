@@ -5,18 +5,15 @@ const t = useTranslations(Astro.currentLocale);
 ---
 
 <section class="mx-auto flex max-w-6xl flex-col justify-center px-6 pt-28 pb-8 md:min-h-[92vh] md:pt-24 md:pb-0">
-    <p class="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-sm font-medium text-emerald-700 dark:text-emerald-300">
-        <span class="relative flex h-2 w-2">
-            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75 motion-reduce:animate-none"></span>
-            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-        </span>
+    <p class="mb-6 inline-flex w-fit items-center gap-2 text-sm text-muted">
+        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
         {t.hero.badge}
     </p>
-    <p class="mb-6 font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted md:tracking-[0.3em]">{t.hero.eyebrow}</p>
+    <p class="mb-4 font-display text-base font-medium text-muted md:text-lg">{t.hero.eyebrow}</p>
     {/* overflow-x-clip: scrambled letters can be wider than the name; on phones they would widen the page and shift the fixed controls. */}
-    <h1 class="overflow-x-clip font-display text-6xl leading-[0.95] font-bold tracking-tight md:text-9xl">
+    <h1 class="overflow-x-clip font-display text-6xl leading-[0.95] font-semibold tracking-tight md:text-9xl">
         <span class="name block min-h-[1em]">Matthieu</span>
-        <span class="last-name text-gradient block min-h-[1em] md:ml-32">Griffonnet</span>
+        <span class="last-name block text-accent min-h-[1em] md:ml-32">Griffonnet</span>
     </h1>
     <p class="mt-8 min-h-[3lh] text-xl text-muted sm:min-h-[2lh] md:text-2xl">
         <span class="desc" aria-live="off" data-citations={JSON.stringify(t.hero.citations)}>{t.hero.citations[0]}</span>
@@ -24,26 +21,20 @@ const t = useTranslations(Astro.currentLocale);
     </p>
     <div class="mt-12 flex flex-wrap gap-4">
         <a
-            href="#projects"
-            class="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-canvas transition-transform hover:-translate-y-0.5"
+            href={t.hero.cvHref}
+            download
+            class="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-ink/85"
         >
-            {t.hero.projects}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            {t.hero.cv}
         </a>
         <a
             href="#contact"
             class="rounded-full border border-tint/15 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-tint/5"
         >
             {t.hero.contact}
-        </a>
-        <a
-            href={t.hero.cvHref}
-            download
-            class="inline-flex items-center gap-2 rounded-full border border-tint/15 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-tint/5"
-        >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
-            </svg>
-            {t.hero.cv}
         </a>
     </div>
 </section>

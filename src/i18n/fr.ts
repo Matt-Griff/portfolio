@@ -22,7 +22,6 @@ const fr: Dictionary = {
     hero: {
         badge: "Disponible pour un stage de 6 mois en IoT embarqué",
         eyebrow: "Futur ingénieur logiciel",
-        projects: "Voir mes projets",
         contact: "Me contacter",
         cv: "Télécharger mon CV",
         cvHref: "/cv/matthieu-griffonnet-cv-fr.pdf",

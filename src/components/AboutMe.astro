@@ -38,7 +38,7 @@ const payload = (value: string | string[]) => JSON.stringify(value).replace(/","
 
             {/* Every message keeps its slot (hidden until published), so the panel never changes height. */}
             <div class="relative px-4 py-3">
-                <p class="absolute top-3 left-4 hidden text-muted/70 italic" data-broker-waiting>{broker.waiting}</p>
+                <p class="absolute top-3 left-4 hidden text-muted/70" data-broker-waiting>{broker.waiting}</p>
                 <ol class="flex flex-col gap-1.5">
                     {
                         broker.items.map((item) => (

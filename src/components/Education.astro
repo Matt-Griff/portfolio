@@ -15,14 +15,8 @@ const entries = education.map(({ id, logo, years }) => ({ ...t.education.items[i
     <div class="relative" data-timeline>
         {/* Zig-zag flight path, positioned by the script below (desktop only). The 3D drone and grass are a WebGL canvas added by src/scripts/drone-scene.ts. */}
         <svg class="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible md:block" aria-hidden="true" data-flight>
-            <defs>
-                <linearGradient id="flight-gradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="var(--color-accent)" />
-                    <stop offset="100%" stop-color="var(--color-accent-2)" />
-                </linearGradient>
-            </defs>
             <path data-flight-track fill="none" stroke="var(--color-tint)" stroke-opacity="0.15" stroke-width="2" stroke-dasharray="6 8" />
-            <path data-flight-progress fill="none" stroke="url(#flight-gradient)" stroke-width="3" stroke-linecap="round" />
+            <path data-flight-progress fill="none" stroke="var(--color-accent)" stroke-width="3" stroke-linecap="round" />
         </svg>
 
         <ol class="relative flex flex-col gap-6 md:gap-3">
@@ -34,7 +28,7 @@ const entries = education.map(({ id, logo, years }) => ({ ...t.education.items[i
                         data-side={side}
                         data-reached="true"
                         class:list={[
-                            'flex items-center gap-4 rounded-3xl border border-tint/10 bg-surface/80 p-4 backdrop-blur-sm transition-all duration-500 md:w-[40%] md:[&:not(:first-child)]:-mt-10',
+                            'flex items-center gap-4 rounded-3xl border border-tint/10 bg-surface/80 p-4 backdrop-blur-sm transition-[opacity,border-color] duration-500 md:w-[40%] md:[&:not(:first-child)]:-mt-10',
                             'opacity-40 data-[reached=true]:border-accent/40 data-[reached=true]:opacity-100',
                             side === 'right' ? 'md:self-end' : 'md:self-start',
                         ]}

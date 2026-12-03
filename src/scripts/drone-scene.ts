@@ -41,7 +41,7 @@ function radialTexture(stops: [number, string][]) {
 
 function readAccent() {
     const value = getComputedStyle(document.documentElement).getPropertyValue('--color-accent').trim();
-    return new THREE.Color(value || '#a78bfa');
+    return new THREE.Color(value || '#6b6bff');
 }
 
 function buildDrone(accent: THREE.MeshStandardMaterial) {

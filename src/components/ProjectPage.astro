@@ -31,14 +31,14 @@ const pageHref = (slug: string) => localizePath(`/projects/${slug}/`, lang);
         </a>
 
         <header class="mt-8">
-            <h1 class="font-display text-4xl font-bold tracking-tight md:text-6xl">{text.title}</h1>
+            <h1 class="font-display text-4xl font-semibold tracking-tight md:text-6xl">{text.title}</h1>
             <p class="mt-6 text-lg leading-relaxed text-muted md:text-xl">{text.intro}</p>
             <div class="mt-8 flex flex-wrap items-center gap-4">
                 <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-canvas transition-transform hover:-translate-y-0.5"
+                    class="rounded-full bg-ink px-6 py-3 text-sm font-semibold text-canvas transition-colors hover:bg-ink/85"
                 >
                     {labels.source}
                 </a>
@@ -53,7 +53,7 @@ const pageHref = (slug: string) => localizePath(`/projects/${slug}/`, lang);
             <div class="space-y-10">
                 {text.sections.map((section) => (
                     <section data-reveal>
-                        <h2 class="font-display text-2xl font-bold tracking-tight">{section.heading}</h2>
+                        <h2 class="font-display text-2xl font-semibold tracking-tight">{section.heading}</h2>
                         {section.text && <p class="mt-4 leading-relaxed text-muted">{section.text}</p>}
                         {section.bullets && (
                             <ul class="mt-4 space-y-2 leading-relaxed text-muted">
@@ -70,7 +70,7 @@ const pageHref = (slug: string) => localizePath(`/projects/${slug}/`, lang);
 
             <aside class="space-y-8 md:sticky md:top-28 md:self-start">
                 <div>
-                    <h2 class="text-xs font-semibold tracking-widest text-muted uppercase">{labels.stack}</h2>
+                    <h2 class="text-sm font-medium text-muted">{labels.stack}</h2>
                     <ul class="mt-3 flex flex-wrap gap-2">
                         {project.tools.map((tool) => (
                             <li class="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">{tool}</li>
@@ -79,7 +79,7 @@ const pageHref = (slug: string) => localizePath(`/projects/${slug}/`, lang);
                 </div>
                 {text.team && (
                     <div>
-                        <h2 class="text-xs font-semibold tracking-widest text-muted uppercase">{labels.team}</h2>
+                        <h2 class="text-sm font-medium text-muted">{labels.team}</h2>
                         <p class="mt-3 text-sm leading-relaxed">{text.team}</p>
                     </div>
                 )}
@@ -88,7 +88,7 @@ const pageHref = (slug: string) => localizePath(`/projects/${slug}/`, lang);
 
         {project.gallery.length > 0 && (
             <section class="mt-16">
-                <h2 class="font-display text-2xl font-bold tracking-tight">{labels.gallery}</h2>
+                <h2 class="font-display text-2xl font-semibold tracking-tight">{labels.gallery}</h2>
                 <div class="mt-6 grid gap-6 md:grid-cols-2">
                     {project.gallery.map((src, i) => (
                         <figure class="overflow-hidden rounded-3xl border border-tint/10 bg-surface/60" data-reveal-batch>
@@ -104,11 +104,11 @@ const pageHref = (slug: string) => localizePath(`/projects/${slug}/`, lang);
 
         <nav class="mt-20 grid gap-4 border-t border-tint/10 pt-10 sm:grid-cols-2">
             <a href={pageHref(prev.slug)} class="group rounded-3xl border border-tint/10 p-6 transition-colors hover:border-accent/40">
-                <span class="text-xs font-semibold tracking-widest text-muted uppercase">← {labels.prev}</span>
+                <span class="text-sm font-medium text-muted">← {labels.prev}</span>
                 <span class="mt-2 block font-display text-xl font-semibold">{t.projects.items[prev.slug].title}</span>
             </a>
             <a href={pageHref(next.slug)} class="group rounded-3xl border border-tint/10 p-6 text-right transition-colors hover:border-accent/40">
-                <span class="text-xs font-semibold tracking-widest text-muted uppercase">{labels.next} →</span>
+                <span class="text-sm font-medium text-muted">{labels.next} →</span>
                 <span class="mt-2 block font-display text-xl font-semibold">{t.projects.items[next.slug].title}</span>
             </a>
         </nav>

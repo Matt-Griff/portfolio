@@ -24,7 +24,6 @@ const en = {
     hero: {
         badge: "Open to a 6-month internship in embedded IoT",
         eyebrow: "Software engineer in training",
-        projects: "See my projects",
         contact: "Contact me",
         cv: "Download CV",
         cvHref: "/cv/matthieu-griffonnet-cv-en.pdf",

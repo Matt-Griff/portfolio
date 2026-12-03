@@ -5,8 +5,7 @@
     --color-surface: #131316;
     --color-ink: #f4f4f5;
     --color-muted: #a1a1aa;
-    --color-accent: #a78bfa;
-    --color-accent-2: #22d3ee;
+    --color-accent: #6b6bff;
     /* Overlay colour for borders and subtle fills: white on dark, black on light. */
     --color-tint: #ffffff;
 
@@ -22,8 +21,7 @@
     --color-surface: #ffffff;
     --color-ink: #18181b;
     --color-muted: #52525b;
-    --color-accent: #7c3aed;
-    --color-accent-2: #0891b2;
+    --color-accent: #0404e1;
     --color-tint: #000000;
     color-scheme: light;
 }
@@ -94,10 +92,6 @@ section[id] {
 
 .no-scrollbar::-webkit-scrollbar {
     display: none;
-}
-
-.text-gradient {
-    @apply bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent;
 }
 
 .highlight {
